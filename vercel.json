@@ -8,8 +8,15 @@
   ],
   "routes": [
     {
+      "src": "/api/(.*)",
+      "dest": "todo-server/server.js"
+    },
+    {
       "src": "/(.*)",
       "dest": "todo-server/server.js"
     }
-  ]
+  ],
+  "env": {
+    "NODE_ENV": "production"
+  }
 }

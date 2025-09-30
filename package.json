@@ -1,0 +1,29 @@
+{
+  "name": "todo-api",
+  "version": "1.0.0",
+  "description": "API REST para aplicación de TODOs - Ejercicio III",
+  "main": "todo-server/server.js",
+  "scripts": {
+    "start": "node todo-server/server.js",
+    "dev": "cd todo-server && npm run dev",
+    "install-server": "cd todo-server && npm install",
+    "build": "cd todo-server && npm install"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tu-usuario/ejercicio-iii-todos.git"
+  },
+  "keywords": [
+    "todo",
+    "api",
+    "nodejs",
+    "express",
+    "react",
+    "react-native"
+  ],
+  "author": "",
+  "license": "ISC",
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
