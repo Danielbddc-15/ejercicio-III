@@ -14,23 +14,32 @@ import {
 } from 'react-native'
 import { StatusBar } from 'expo-status-bar'
 import { Ionicons } from '@expo/vector-icons'
+import { useTranslation } from 'react-i18next'
 
-// Importar componentes y servicios
+// Importar i18n y componentes
+import './src/i18n'
+import { loadSavedLanguage } from './src/i18n'
 import TodoItem from './src/components/TodoItem'
 import TodoForm from './src/components/TodoForm'
 import StatsCard from './src/components/StatsCard'
+import LanguageSelector from './src/components/LanguageSelector'
 import { todoService } from './src/services/api'
 
 export default function App() {
+  const { t } = useTranslation()
   const [todos, setTodos] = useState([])
   const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [error, setError] = useState('')
   const [editingTodo, setEditingTodo] = useState(null)
 
-  // Cargar tareas al iniciar la aplicación
+  // Cargar idioma guardado y tareas al iniciar la aplicación
   useEffect(() => {
-    fetchTodos()
+    const initializeApp = async () => {
+      await loadSavedLanguage()
+      fetchTodos()
+    }
+    initializeApp()
   }, [])
 
   // Función para obtener todas las tareas
@@ -42,7 +51,7 @@ export default function App() {
         setTodos(response.data)
       }
     } catch (err) {
-      setError(err.message || 'Error al cargar las tareas')
+      setError(err.message || t('errors.loadTasks'))
       console.error('Error fetching todos:', err)
     } finally {
       setLoading(false)
@@ -63,11 +72,11 @@ export default function App() {
       if (response.success) {
         setTodos([response.data, ...todos])
         setError('')
-        Alert.alert('Éxito', 'Tarea creada correctamente')
+        Alert.alert(t('success'), t('messages.taskCreated'))
       }
     } catch (err) {
-      setError(err.message || 'Error al crear la tarea')
-      Alert.alert('Error', err.message || 'Error al crear la tarea')
+      setError(err.message || t('errors.createTask'))
+      Alert.alert(t('error'), err.message || t('errors.createTask'))
       console.error('Error creating todo:', err)
     }
   }
@@ -82,11 +91,11 @@ export default function App() {
         ))
         setEditingTodo(null)
         setError('')
-        Alert.alert('Éxito', 'Tarea actualizada correctamente')
+        Alert.alert(t('success'), t('messages.taskUpdated'))
       }
     } catch (err) {
-      setError(err.message || 'Error al actualizar la tarea')
-      Alert.alert('Error', err.message || 'Error al actualizar la tarea')
+      setError(err.message || t('errors.updateTask'))
+      Alert.alert(t('error'), err.message || t('errors.updateTask'))
       console.error('Error updating todo:', err)
     }
   }
@@ -100,14 +109,14 @@ export default function App() {
       if (response.success) {
         setTodos(todos.filter(todo => todo.id !== id))
         setError('')
-        Alert.alert('Éxito', 'Tarea eliminada correctamente')
+        Alert.alert(t('success'), t('messages.taskDeleted'))
       } else {
-        Alert.alert('Error', 'No se pudo eliminar la tarea')
+        Alert.alert(t('error'), t('errors.deleteTask'))
       }
     } catch (err) {
       console.error('Error completo al eliminar:', err)
-      setError(err.message || 'Error al eliminar la tarea')
-      Alert.alert('Error', err.message || 'Error al eliminar la tarea')
+      setError(err.message || t('errors.deleteTask'))
+      Alert.alert(t('error'), err.message || t('errors.deleteTask'))
     }
   }
 
@@ -145,8 +154,8 @@ export default function App() {
   const renderEmptyComponent = () => (
     <View style={styles.emptyState}>
       <Ionicons name="list" size={64} color="#9ca3af" />
-      <Text style={styles.emptyTitle}>No hay tareas</Text>
-      <Text style={styles.emptyText}>¡Agrega tu primera tarea arriba!</Text>
+      <Text style={styles.emptyTitle}>{t('emptyState.title')}</Text>
+      <Text style={styles.emptyText}>{t('emptyState.message')}</Text>
     </View>
   )
 
@@ -156,7 +165,7 @@ export default function App() {
         <StatusBar style="dark" />
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color="#3b82f6" />
-          <Text style={styles.loadingText}>Cargando tareas...</Text>
+          <Text style={styles.loadingText}>{t('loading')}</Text>
         </View>
       </SafeAreaView>
     )
@@ -170,9 +179,14 @@ export default function App() {
       <View style={styles.header}>
         <View style={styles.headerContent}>
           <Ionicons name="checkmark-circle" size={32} color="#3b82f6" />
-          <Text style={styles.headerTitle}>TODO Mobile</Text>
+          <Text style={styles.headerTitle}>{t('appTitle')}</Text>
         </View>
       </View>
+
+      {/* Language Selector */}
+      <ScrollView style={styles.languageContainer}>
+        <LanguageSelector />
+      </ScrollView>
 
       <KeyboardAvoidingView 
         style={styles.content}
@@ -284,5 +298,9 @@ const styles = StyleSheet.create({
     color: '#6b7280',
     textAlign: 'center',
     lineHeight: 24,
+  },
+  languageContainer: {
+    maxHeight: 100,
+    paddingHorizontal: 16,
   },
 })

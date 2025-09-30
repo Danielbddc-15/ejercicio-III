@@ -1,9 +1,12 @@
 import { useState, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Plus, Trash2, Edit2, Check, X, ListTodo } from 'lucide-react'
 import { todoService } from './services/api.js'
+import LanguageSelector from './components/LanguageSelector.jsx'
 import './App.css'
 
 function App() {
+  const { t } = useTranslation()
   const [todos, setTodos] = useState([])
   const [newTodo, setNewTodo] = useState({ title: '', description: '' })
   const [editingTodo, setEditingTodo] = useState(null)
@@ -24,7 +27,7 @@ function App() {
         setTodos(response.data)
       }
     } catch (err) {
-      setError(err.message || 'Error al cargar las tareas. Verifica que el servidor esté ejecutándose.')
+      setError(err.message || t('messages.errorLoading'))
       console.error('Error fetching todos:', err)
     } finally {
       setLoading(false)
@@ -44,7 +47,7 @@ function App() {
         setError('')
       }
     } catch (err) {
-      setError(err.message || 'Error al crear la tarea')
+      setError(err.message || t('messages.errorCreating'))
       console.error('Error creating todo:', err)
     }
   }
@@ -61,7 +64,7 @@ function App() {
         setError('')
       }
     } catch (err) {
-      setError(err.message || 'Error al actualizar la tarea')
+      setError(err.message || t('messages.errorUpdating'))
       console.error('Error updating todo:', err)
     }
   }
@@ -75,7 +78,7 @@ function App() {
         setError('')
       }
     } catch (err) {
-      setError(err.message || 'Error al eliminar la tarea')
+      setError(err.message || t('messages.errorDeleting'))
       console.error('Error deleting todo:', err)
     }
   }
@@ -110,7 +113,7 @@ function App() {
       <div className="app">
         <div className="loading">
           <ListTodo size={48} />
-          <p>Cargando tareas...</p>
+          <p>{t('app.loading')}</p>
         </div>
       </div>
     )
@@ -121,11 +124,13 @@ function App() {
       <header className="header">
         <div className="header-content">
           <ListTodo size={32} />
-          <h1>Mi Lista de Tareas</h1>
+          <h1>{t('app.title')}</h1>
         </div>
       </header>
 
       <main className="main">
+        <LanguageSelector />
+        
         {error && (
           <div className="error-message">
             <p>{error}</p>
@@ -137,7 +142,7 @@ function App() {
           <div className="form-group">
             <input
               type="text"
-              placeholder="Título de la tarea..."
+              placeholder={t('todo.titlePlaceholder')}
               value={newTodo.title}
               onChange={(e) => setNewTodo({ ...newTodo, title: e.target.value })}
               className="form-input"
@@ -146,7 +151,7 @@ function App() {
           </div>
           <div className="form-group">
             <textarea
-              placeholder="Descripción (opcional)..."
+              placeholder={t('todo.descriptionPlaceholder')}
               value={newTodo.description}
               onChange={(e) => setNewTodo({ ...newTodo, description: e.target.value })}
               className="form-textarea"
@@ -155,7 +160,7 @@ function App() {
           </div>
           <button type="submit" className="btn btn-primary">
             <Plus size={20} />
-            Agregar Tarea
+            {t('todo.addTask')}
           </button>
         </form>
 
@@ -164,8 +169,8 @@ function App() {
           {todos.length === 0 ? (
             <div className="empty-state">
               <ListTodo size={64} />
-              <h3>No hay tareas</h3>
-              <p>¡Agrega tu primera tarea arriba!</p>
+              <h3>{t('todo.noTasks')}</h3>
+              <p>{t('todo.firstTaskMessage')}</p>
             </div>
           ) : (
             <div className="todos-list">
@@ -212,21 +217,21 @@ function App() {
                           <p className="todo-description">{todo.description}</p>
                         )}
                         <div className="todo-meta">
-                          <span>Creada: {new Date(todo.createdAt).toLocaleDateString()}</span>
+                          <span>{t('todo.created')}: {new Date(todo.createdAt).toLocaleDateString()}</span>
                         </div>
                       </div>
                       <div className="todo-actions">
                         <button
                           onClick={() => startEditing(todo)}
                           className="btn btn-icon"
-                          title="Editar"
+                          title={t('todo.edit')}
                         >
                           <Edit2 size={16} />
                         </button>
                         <button
                           onClick={() => deleteTodo(todo.id)}
                           className="btn btn-icon btn-danger"
-                          title="Eliminar"
+                          title={t('todo.delete')}
                         >
                           <Trash2 size={16} />
                         </button>
@@ -244,22 +249,22 @@ function App() {
           <div className="stats">
             <div className="stats-item">
               <span className="stats-number">{todos.length}</span>
-              <span className="stats-label">Total</span>
+              <span className="stats-label">{t('stats.total')}</span>
             </div>
             <div className="stats-item">
               <span className="stats-number">{todos.filter(t => !t.completed).length}</span>
-              <span className="stats-label">Pendientes</span>
+              <span className="stats-label">{t('stats.pending')}</span>
             </div>
             <div className="stats-item">
               <span className="stats-number">{todos.filter(t => t.completed).length}</span>
-              <span className="stats-label">Completadas</span>
+              <span className="stats-label">{t('stats.completed')}</span>
             </div>
           </div>
         )}
       </main>
 
       <footer className="footer">
-        <p>TODO App - Ejercicio III</p>
+        <p>{t('footer.text')}</p>
       </footer>
     </div>
   )

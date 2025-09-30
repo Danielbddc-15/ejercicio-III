@@ -8,14 +8,16 @@ import {
   Alert
 } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
+import { useTranslation } from 'react-i18next'
 
 const TodoForm = ({ onSubmit, initialData = null, onCancel }) => {
+  const { t } = useTranslation()
   const [title, setTitle] = useState(initialData?.title || '')
   const [description, setDescription] = useState(initialData?.description || '')
 
   const handleSubmit = () => {
     if (!title.trim()) {
-      Alert.alert('Error', 'El título es requerido')
+      Alert.alert(t('messagesError'), t('messagesTitleRequired'))
       return
     }
 
@@ -36,12 +38,12 @@ const TodoForm = ({ onSubmit, initialData = null, onCancel }) => {
   return (
     <View style={styles.container}>
       <Text style={styles.label}>
-        {isEditing ? 'Editar Tarea' : 'Nueva Tarea'}
+        {isEditing ? t('formEditTask') : t('formNewTask')}
       </Text>
       
       <TextInput
         style={styles.input}
-        placeholder="Título de la tarea..."
+        placeholder={t('formTitlePlaceholder')}
         value={title}
         onChangeText={setTitle}
         autoCapitalize="sentences"
@@ -50,7 +52,7 @@ const TodoForm = ({ onSubmit, initialData = null, onCancel }) => {
       
       <TextInput
         style={[styles.input, styles.textArea]}
-        placeholder="Descripción (opcional)..."
+        placeholder={t('formDescriptionPlaceholder')}
         value={description}
         onChangeText={setDescription}
         multiline
@@ -71,7 +73,7 @@ const TodoForm = ({ onSubmit, initialData = null, onCancel }) => {
             style={styles.buttonIcon}
           />
           <Text style={styles.primaryButtonText}>
-            {isEditing ? 'Actualizar' : 'Agregar'}
+            {isEditing ? t('buttonsUpdate') : t('buttonsAdd')}
           </Text>
         </TouchableOpacity>
         
@@ -87,7 +89,7 @@ const TodoForm = ({ onSubmit, initialData = null, onCancel }) => {
               style={styles.buttonIcon}
             />
             <Text style={styles.secondaryButtonText}>
-              Cancelar
+              {t('buttonsCancel')}
             </Text>
           </TouchableOpacity>
         )}

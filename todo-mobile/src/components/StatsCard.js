@@ -5,15 +5,17 @@ import {
   StyleSheet
 } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
+import { useTranslation } from 'react-i18next'
 
 const StatsCard = ({ todos }) => {
+  const { t } = useTranslation()
   const total = todos.length
   const completed = todos.filter(todo => todo.completed).length
   const pending = total - completed
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Estadísticas</Text>
+      <Text style={styles.title}>{t('statisticsTitle')}</Text>
       
       <View style={styles.statsRow}>
         <View style={styles.statItem}>
@@ -21,7 +23,7 @@ const StatsCard = ({ todos }) => {
             <Ionicons name="list" size={24} color="#3b82f6" />
           </View>
           <Text style={styles.statNumber}>{total}</Text>
-          <Text style={styles.statLabel}>Total</Text>
+          <Text style={styles.statLabel}>{t('statsTotal').toUpperCase()}</Text>
         </View>
         
         <View style={styles.statItem}>
@@ -29,7 +31,7 @@ const StatsCard = ({ todos }) => {
             <Ionicons name="time" size={24} color="#f59e0b" />
           </View>
           <Text style={styles.statNumber}>{pending}</Text>
-          <Text style={styles.statLabel}>Pendientes</Text>
+          <Text style={styles.statLabel}>{t('statsPending').toUpperCase()}</Text>
         </View>
         
         <View style={styles.statItem}>
@@ -37,7 +39,7 @@ const StatsCard = ({ todos }) => {
             <Ionicons name="checkmark-circle" size={24} color="#10b981" />
           </View>
           <Text style={styles.statNumber}>{completed}</Text>
-          <Text style={styles.statLabel}>Completadas</Text>
+          <Text style={styles.statLabel}>{t('statsCompleted').toUpperCase()}</Text>
         </View>
       </View>
     </View>

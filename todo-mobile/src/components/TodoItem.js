@@ -7,19 +7,22 @@ import {
   Alert
 } from 'react-native'
 import { Ionicons } from '@expo/vector-icons'
+import { useTranslation } from 'react-i18next'
 
 const TodoItem = ({ todo, onToggleComplete, onEdit, onDelete }) => {
+  const { t } = useTranslation()
+  
   const handleDelete = () => {
     Alert.alert(
-      'Eliminar tarea',
-      `¿Estás seguro de que quieres eliminar "${todo.title}"?`,
+      t('buttonsDelete'),
+      `${t('todoConfirmDelete')} "${todo.title}"?`,
       [
         {
-          text: 'Cancelar',
+          text: t('buttonsCancel'),
           style: 'cancel'
         },
         {
-          text: 'Eliminar',
+          text: t('todoConfirmDeleteButton'),
           style: 'destructive',
           onPress: () => {
             console.log('Eliminando tarea con ID:', todo.id)
@@ -53,7 +56,7 @@ const TodoItem = ({ todo, onToggleComplete, onEdit, onDelete }) => {
           </Text>
         )}
         <Text style={styles.date}>
-          Creada: {new Date(todo.createdAt).toLocaleDateString()}
+          {t('todoCreated')}: {new Date(todo.createdAt).toLocaleDateString()}
         </Text>
       </View>
       

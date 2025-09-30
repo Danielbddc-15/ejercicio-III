@@ -1,0 +1,49 @@
+{
+  "app": {
+    "title": "Mi Lista de Tareas",
+    "loading": "Cargando tareas...",
+    "errorConnection": "Error al conectar con el servidor. Verifica que esté ejecutándose."
+  },
+  "todo": {
+    "newTask": "Nueva Tarea",
+    "titlePlaceholder": "Título de la tarea...",
+    "descriptionPlaceholder": "Descripción (opcional)...",
+    "addTask": "Agregar Tarea",
+    "editTask": "Editar Tarea",
+    "updateTask": "Actualizar",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "delete": "Eliminar",
+    "edit": "Editar",
+    "completed": "Completada",
+    "pending": "Pendiente",
+    "created": "Creada",
+    "noTasks": "No hay tareas",
+    "firstTaskMessage": "¡Agrega tu primera tarea arriba!"
+  },
+  "stats": {
+    "total": "Total",
+    "pending": "Pendientes", 
+    "completed": "Completadas"
+  },
+  "messages": {
+    "taskCreated": "Tarea creada correctamente",
+    "taskUpdated": "Tarea actualizada correctamente", 
+    "taskDeleted": "Tarea eliminada correctamente",
+    "confirmDelete": "¿Estás seguro de que quieres eliminar esta tarea?",
+    "titleRequired": "El título es requerido",
+    "errorCreating": "Error al crear la tarea",
+    "errorUpdating": "Error al actualizar la tarea",
+    "errorDeleting": "Error al eliminar la tarea",
+    "errorLoading": "Error al cargar las tareas"
+  },
+  "footer": {
+    "text": "TODO App - Ejercicio III"
+  },
+  "language": {
+    "label": "Idioma",
+    "spanish": "Español",
+    "english": "English", 
+    "portuguese": "Português"
+  }
+}
